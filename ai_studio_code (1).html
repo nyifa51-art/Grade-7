@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="om">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qopheessaa Qormaataa fi Qabiyyee Herregaa: Kutaa 7, Boqonnaa 2 - INTIIJAROOTA</title>
+    <style>
+        :root {
+            --primary: #1E3A8A;
+            --secondary: #0284C7;
+            --accent: #38BDF8;
+            --success: #059669;
+            --warning: #DC2626;
+            --tip: #D97706;
+            --bg-light: #F8FAFC;
+            --text-dark: #1E293B;
+            --text-muted: #475569;
+            --border-color: #E2E8F0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.7;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Layout */
+        .container {
+            display: flex;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* Sidebar TOC */
+        .sidebar {
+            width: 300px;
+            background: #ffffff;
+            border-right: 2px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+            padding: 20px;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+        }
+
+        .sidebar h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 5px;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar ul li {
+            margin-bottom: 10px;
+        }
+
+        .sidebar ul li a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 500;
+            display: block;
+            padding: 8px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar ul li a:hover {
+            background-color: #E0F2FE;
+            color: var(--primary);
+            padding-left: 12px;
+        }
+
+        .sidebar ul ul {
+            padding-left: 15px;
+            font-size: 0.95rem;
+            border-left: 1px dashed var(--border-color);
+            margin-left: 10px;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 40px 60px;
+            background: #ffffff;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, h4 {
+            color: var(--primary);
+            margin-top: 40px;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            text-align: center;
+            border-bottom: 4px solid var(--primary);
+            padding-bottom: 10px;
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            border-bottom: 2px solid var(--secondary);
+            padding-bottom: 8px;
+            background: linear-gradient(to right, #E0F2FE, transparent);
+            padding: 10px 15px;
+            border-radius: 5px;
+        }
+
+        h3 {
+            font-size: 1.6rem;
+            color: var(--secondary);
+        }
+
+        p {
+            margin-bottom: 18px;
+            font-size: 1.1rem;
+        }
+
+        ul, ol {
+            margin-bottom: 20px;
+            padding-left: 30px;
+            font-size: 1.1rem;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        /* Boxes for different content types */
+        .box {
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-left: 5px solid;
+            background: #fff;
+        }
+
+        .def-box {
+            border-color: var(--primary);
+            background-color: #EFF6FF;
+        }
+        .def-box h4 { margin-top: 0; color: var(--primary); font-size: 1.3rem; }
+
+        .rule-box {
+            border-color: var(--secondary);
+            background-color: #F0F9FF;
+        }
+        .rule-box h4 { margin-top: 0; color: var(--secondary); font-size: 1.3rem; }
+
+        .example-box {
+            border-color: var(--success);
+            background-color: #ECFDF5;
+        }
+        .example-box h4 { margin-top: 0; color: var(--success); font-size: 1.3rem; }
+
+        .warning-box {
+            border-color: var(--warning);
+            background-color: #FEF2F2;
+        }
+        .warning-box h4 { margin-top: 0; color: var(--warning); font-size: 1.3rem; }
+
+        .tip-box {
+            border-color: var(--tip);
+            background-color: #FFFBEB;
+        }
+        .tip-box h4 { margin-top: 0; color: var(--tip); font-size: 1.3rem; }
+
+        /* Math formatting */
+        .math {
+            font-family: 'Cambria Math', 'Times New Roman', serif;
+            font-style: italic;
+            font-size: 1.15rem;
+            letter-spacing: 1px;
+        }
+        .math-block {
+            display: block;
+            text-align: center;
+            font-size: 1.4rem;
+            margin: 15px 0;
+            padding: 15px;
+            background: #F1F5F9;
+            border-radius: 5px;
+        }
+
+        /* Details & Summary for interactive Q&A */
+        details {
+            background: #F8FAFC;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            margin-bottom: 15px;
+            padding: 10px;
+        }
+        summary {
+            font-weight: bold;
+            cursor: pointer;
+            color: var(--primary);
+            font-size: 1.1rem;
+            outline: none;
+            padding: 5px;
+        }
+        summary:hover {
+            color: var(--secondary);
+        }
+        details[open] summary {
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 10px;
+        }
+        .answer-content {
+            padding: 10px;
+            background: #fff;
+            border-left: 3px solid var(--success);
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background: #fff;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        th, td {
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            text-align: left;
+            font-size: 1.1rem;
+        }
+        th {
+            background-color: var(--primary);
+            color: white;
+            font-weight: bold;
+        }
+        tr:nth-child(even) {
+            background-color: #F8FAFC;
+        }
+
+        /* Highlight */
+        .highlight {
+            background-color: #FEF08A;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 1024px) {
+            .container { flex-direction: column; }
+            .sidebar { width: 100%; height: auto; position: static; border-right: none; border-bottom: 2px solid var(--border-color); }
+            .main-content { padding: 20px; }
+        }
+
+        /* Print Styles */
+        @media print {
+            .sidebar { display: none; }
+            .main-content { padding: 0; width: 100%; }
+            body { background: #fff; font-size: 12pt; }
+            .box { box-shadow: none; border: 1px solid #ccc; page-break-inside: avoid; }
+            h2 { page-break-after: avoid; background: none; border-bottom: 2px solid #000; }
+            details { display: block; }
+            details[open] { border: none; }
+            summary { display: none; }
+            .answer-content { display: block !important; border-left: none; }
+        }
+
+        .cover-page {
+            text-align: center;
+            padding: 100px 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #1E3A8A 0%, #0284C7 100%);
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 40px;
+        }
+        .cover-page h1 { color: white; border: none; font-size: 4rem; margin-bottom: 20px; }
+        .cover-page h2 { color: #E0F2FE; border: none; font-size: 2rem; background: none; }
+        .cover-page p { font-size: 1.5rem; margin-top: 20px; color: #BAE6FD; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+        <h3>Baafata (TOC)</h3>
+        <ul>
+            <li><a href="#seensa">Seensa Boqonnichaa</a></li>
+            <li><a href="#k2-1">2.1 Lakkoofsota Lakkaawwiifi Hundaa</a></li>
+            <li><a href="#k2-2">2.2 Seensa Intiijarootaa</a></li>
+            <li><a href="#k2-3">2.3 Waliin Madaaluufi Tartiibessuu</a></li>
+            <li><a href="#k2-4">2.4 Ida'uufi Hir'isuu Intiijarootaa</a></li>
+            <li><a href="#k2-5">2.5 Baay'isuufi Hiruu Intiijarootaa</a></li>
+            <li><a href="#k2-6">2.6 Intiijaroota Guutuufi Mangoo</a></li>
+            <li><a href="#cuunfaa">Cuunfaa Boqonnaa 2</a></li>
+            <li><a href="#qormaata">Qormaata Baay'ee Jajjaboo (Bankii Gaaffilee)</a>
+                <ul>
+                    <li><a href="#filannoo">A. Filannoo</a></li>
+                    <li><a href="#dhugaa-soba">B. Dhugaa ykn Soba</a></li>
+                    <li><a href="#iddoo-duwwaa">C. Iddoo Duwwaa</a></li>
+                    <li><a href="#wal-fannisuu">D. Wal-fannisuu</a></li>
+                    <li><a href="#gabaabaa">E. Deebii Gabaabaa</a></li>
+                    <li><a href="#hojiirra-oolmaa">F. Hojiirra Oolmaa</a></li>
+                    <li><a href="#challenge">G. Gaaffilee Jajjaboo</a></li>
+                </ul>
+            </li>
+            <li><a href="#deebii">Deebii fi Ibsa Guutuu</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        
+        <div class="cover-page">
+            <h1>HERREGA KUTAA 7FFAA</h1>
+            <h2>Boqonnaa 2: INTIIJAROOTA (Integers)</h2>
+            <p>Qophii Addaa: Qabiyyee bal'aa, fakkeenyota heddummatan, fi Bankii Gaaffilee Qormaataa of keessaa qaba.</p>
+        </div>
+
+        <section id="seensa">
+            <h2>Bu'aalee Barachuu Boqonnaa Kanaa</h2>
+            <p>Adeemsaafi xumura barnoota boqonnaa kanaatti ulaagaaleen gadii sirriitti ni hubatamu:</p>
+            <ul>
+                <li>Yaadrimee intiijarootaa gadi fageenyaan ni hubatta.</li>
+                <li>Intiijaroota sarara lakkoofsaa irratti akkaataa itti mul'istan ni barta.</li>
+                <li>Intiijaroota waliin madaalchisuu (guddaa fi xiqqaa adda baasuu) ni dandeessa.</li>
+                <li>Intiijaroota tartiibessuu (xiqqaa irraa gara guddaatti ykn guddaa irraa gara xiqqaatti) ni hojjetta.</li>
+                <li>Amaloota qoyyabootaa (jijjiirraa iddoo, hammattuufi raabsamaa) intiijaroota irratti ni hubatta.</li>
+                <li>Intiijaroota ida'uu, hir'isuu, baay'isuufi hiruu sirriitti shallaguu ni dandeessa.</li>
+                <li>Qabatama jiruufi jireenyaa keessatti (fakkeenyaaf hoo'ina, liqii, ol-ka'iinsa) intiijaroota hojiirra oolchuu ni dandeessa.</li>
+                <li>Intiijaroota guutuufi mangoo adda baafachuufi amala isaanii ni qo'atta.</li>
+            </ul>
+        </section>
+
+        <!-- Section 2.1 -->
+        <section id="k2-1">
+            <h2>2.1 Keessa Deebii Lakkoofsota Lakkaawwiifi Lakkoofsota Hundaa</h2>
+            <p>Osoo gara lakkoofsota intiijariitti hin seenin dura, lakkoofsota kanaan dura barattan keessa deebinee haa yaadannu. Jireenya guyyaa guyyaa keessatti wantoota lakkaa'uuf (fakkeenyaaf, horii, barattoota, fi kkf) lakkoofsota adda addaatti fayyadamna.</p>
+
+            <div class="def-box">
+                <h4>Hiikoo: Tuuta Lakkoofsota Lakkaawwii (Counting Numbers)</h4>
+                <p>Lakkoofsonni yeroo waan tokko lakkaa'uu jalqabnu itti fayyadamnu lakkoofsota lakkaawwii jedhamu. Isaanis 1 irraa eegalanii itti fufu. Mallattoon isaanii qubee guddaa <b><span class="math">N</span></b> dha.</p>
+                <div class="math-block">N = {1, 2, 3, 4, 5, ...}</div>
+                <p>Lakkoofsi lakkaawwii inni xiqqaan <b>1</b> dha. Inni guddaan garuu hin beekamu (dhuma hin qabu).</p>
+            </div>
+
+            <div class="def-box">
+                <h4>Hiikoo: Tuuta Lakkoofsota Hundaa (Whole Numbers)</h4>
+                <p>Tuutni lakkoofsota lakkaawwii lakkoofsa <b>zeeroo (0)</b> ofitti yoo dabalu, tuuta lakkoofsota hundaa jedhama. Mallattoon isaanii qubee guddaa <b><span class="math">W</span></b> dha.</p>
+                <div class="math-block">W = {0, 1, 2, 3, 4, 5, ...}</div>
+                <p>Lakkoofsi hundaa inni xiqqaan <b>0</b> dha.</p>
+            </div>
+
+            <div class="rule-box">
+                <h4>Hariiroo Tuutota Lamaanii</h4>
+                <p>Lakkoofsonni lakkaawwii hundi lakkoofsota hundaa keessatti ni argamu. Kanaafuu, Tuutni lakkoofsota lakkaawwii (<span class="math">N</span>) cita tuuta lakkoofsota hundaa (<span class="math">W</span>) ti.</p>
+                <p class="math-block">N &subset; W</p>
+                <p>Garuu lakkoofsota hundaa keessaa lakkoofsi <b>0</b> lakkoofsa lakkaawwii miti!</p>
+            </div>
+
+            <h3>Dursaafi Itti-fufaa (Predecessor and Successor)</h3>
+            <p>Sarara lakkoofsaa irratti, bitaa irraa gara mirgaatti yoo deemnu lakkoofsonni guddachaa deemu. Lakkoofsa tokko irratti 1 yoo daballe "Itti-fufaa" arganna, 1 yoo irraa hir'isne "Dursaa" arganna.</p>
+            
+            <div class="example-box">
+                <h4>Fakkeenya Guddisaa 1:</h4>
+                <p>Lakkoofsota armaan gadiitiif dursaafi itti-fufaa isaanii barbaadi:</p>
+                <ol>
+                    <li><b>99:</b> Dursaan = 99 - 1 = 98. Itti-fufaan = 99 + 1 = 100.</li>
+                    <li><b>1000:</b> Dursaan = 1000 - 1 = 999. Itti-fufaan = 1000 + 1 = 1001.</li>
+                    <li><b>0 (Lakkoofsa hundaa keessatti):</b> Dursaa hin qabu (sababni isaa lakkoofsi hundaa 0 gadi hin jiru). Itti-fufaan = 1.</li>
+                </ol>
+            </div>
+
+            <div class="warning-box">
+                <h4>Dogoggora Baramaa (Common Mistake)</h4>
+                <p>Barattoonni yeroo baay'ee "Hir'isuun lakkoofsota hundaa yeroo hunda lakkoofsa hundaa kenna" jedhanii yaadu. Kun dogoggora! Fakkeenyaaf, <span class="math">5 - 8</span> lakkoofsa hundaa keessatti furmaata hin qabu (0 gadi waan ta'uuf). Sababa kanaafuu <b>Lakkoofsonni Intiijarii</b> nu barbaachisu!</p>
+            </div>
+            
+            <div class="tip-box">
+                <h4>Cuunfaa Qo'annoo (Summary of 2.1)</h4>
+                <ul>
+                    <li><span class="highlight">Ida'amni</span> lakkoofsota hundaa lamaa yeroo hunda lakkoofsa hundaa ta'a (Cufiinsa qaba).</li>
+                    <li><span class="highlight">Baay'ataan</span> lakkoofsota hundaa lamaa yeroo hunda lakkoofsa hundaa ta'a.</li>
+                    <li>Hir'isuun fi hiruun lakkoofsota hundaa yeroo hunda lakkoofsa hundaa hin kennani (Cufiinsa hin qaban).</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Section 2.2 -->
+        <section id="k2-2">
+            <h2>2.2 Seensa Intiijarootaa</h2>
+            <p>Jireenya keenya keessatti haalotni lakkoofsota hundaan qofa ibsamuu hin dandeenye hedduutu jiru. Mee fakkeenyota armaan gadii haa ilaallu:</p>
+            <ul>
+                <li>Ho'inni qilleensaa (Temperature) zeeroo gadi yoo ta'e (Fkn: 3°C zeeroo gadi).</li>
+                <li>Liqii (Debt): Qarshii harka kee jiru irra caalaa yoo liqeeffatte. Qarshii 20 qabda, meeshaa qarshii 25 bitta yoo ta'e, qarshii 5 liqeeffachuu qabda.</li>
+                <li>Fageenya galaanaa gadi (Below sea level): Dooniin bishaan keessa yoo seenu.</li>
+            </ul>
+            <p>Rakkoowwan kana furuuf beektoonni herregaa <b>lakkoofsota negaatiivii (negative numbers)</b> uuman. Lakkoofsonni kunniin mallattoo hir'isuu (<span class="math">-</span>) of duraa qabu.</p>
+
+            <div class="def-box">
+                <h4>Hiikoo: Tuuta Intiijarootaa (Integers)</h4>
+                <p>Tuutni intiijarootaa lakkoofsota lakkaawwii (poozatiivii), masaanuu lakkoofsota lakkaawwii (negaatiivii), fi zeeroo (0) walitti qabatee of keessatti qabata. Mallattoon isaa qubee <b><span class="math">&Zopf;</span></b> (Z) dha.</p>
+                <div class="math-block">&Zopf; = {..., -4, -3, -2, -1, 0, 1, 2, 3, 4, ...}</div>
+            </div>
+
+            <div class="rule-box">
+                <h4>Qoqqoodama Intiijarootaa</h4>
+                <ul>
+                    <li><b>Intiijaroota Poozatiivii (+):</b> Lakkoofsota 0 irraa gara mirgaatti argaman (1, 2, 3...). Mallattoo "+" qabaachuu danda'u, ykn mallattoo malee (3 = +3) barreeffamu.</li>
+                    <li><b>Intiijaroota Negaatiivii (-):</b> Lakkoofsota 0 irraa gara bitaatti argaman (-1, -2, -3...). Yeroo hunda mallattoo "-" of duraa qabu.</li>
+                    <li><b>Zeeroo (0):</b> Poozatiiviis miti, negaatiiviis miti. Inni handhuura (gidduu-galeessa) sarara lakkoofsaati.</li>
+                </ul>
+            </div>
+
+            <h3>Masaanuu (Opposites)</h3>
+            <p>Intiijaroonni lama "Masaanuu walii ti" kan jennu, yoo sarara lakkoofsaa irratti zeeroo irraa fageenya <b>walqixa</b> qabaatanii, garuu kallattii <b>faallaa</b> (tokko bitaa, tokko mirga) ta'aniidha.</p>
+            
+            <div class="example-box">
+                <h4>Fakkeenya Masaanuu:</h4>
+                <ul>
+                    <li>Masaanuun <span class="math">5</span>, <span class="math">-5</span> dha. (Lamaanuu zeeroo irraa tarkaanfii 5 fagaatu).</li>
+                    <li>Masaanuun <span class="math">-12</span>, <span class="math">12</span> dha.</li>
+                    <li>Masaanuun <span class="math">0</span> (zeeroo), dhugumatti <span class="math">0</span> mataa isaati.</li>
+                </ul>
+                <p class="math-block">Ida'amni lakkoofsaa fi masaanuu isaa yeroo hunda Zeeroo (0) dha: <br> <i>a + (-a) = 0</i></p>
+            </div>
+
+            <div class="example-box">
+                <h4>Fakkeenya Hojiirra Oolmaa (Application):</h4>
+                <p>Jecha armaan gadii lakkoofsa intiijariitti jijjiiri:</p>
+                <ol>
+                    <li>"Diriira galaanaa olitti meetira 2,215" &rarr; <b>+2,215</b></li>
+                    <li>"Diriira galaanaa gaditti meetira 145" &rarr; <b>-145</b></li>
+                    <li>"Baankii keessaa qarshii 230 baasuu" &rarr; <b>-230</b></li>
+                    <li>"Baankiitti qarshii 500 kuufachuu (galchuu)" &rarr; <b>+500</b></li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Section 2.3 -->
+        <section id="k2-3">
+            <h2>2.3 Waliin Madaaluufi Tartiibessuu Intiijarootaa</h2>
+            <p>Intiijaroota sarara lakkoofsaa irratti kaa'uun, isa kamtu guddaa akka ta'ee fi isa kamtu xiqqaa akka ta'e baay'ee salphaatti beekuu dandeenya.</p>
+
+            <div class="rule-box">
+                <h4>Seera Sarara Lakkoofsaa (Number Line Rule)</h4>
+                <ul>
+                    <li>Sarara lakkoofsaa irratti, bitaa irraa gara <b>mirgaatti</b> yoo deemnu gatiin lakkoofsotaa <b>guddachaa</b> (dabalaa) deema.</li>
+                    <li>Mirga irraa gara <b>bitaatti</b> yoo deemnu gatiin lakkoofsotaa <b>xiqqaachaa</b> (hir'achaa) deema.</li>
+                    <li>Yeroo hunda lakkoofsi gara <b>mirgaa</b> jiru, lakkoofsa gara <b>bitaa</b> jiru irra <b>ni caala (guddaadha)</b>.</li>
+                </ul>
+            </div>
+
+            <div class="tip-box">
+                <h4>Seerota Waliin Madaaluu (Comparison Rules):</h4>
+                <ol>
+                    <li>Intiijariin poozatiivii kamiyyuu intiijarii negaatiivii kamiyyuu irra <b>ni guddata</b>. (Fkn: <span class="math">1 > -100</span>)</li>
+                    <li>Intiijariin poozatiivii kamiyyuu zeeroo irra <b>ni guddata</b>. (Fkn: <span class="math">5 > 0</span>)</li>
+                    <li>Zeeroon (0) intiijarii negaatiivii kamiyyuu irra <b>ni guddata</b>. (Fkn: <span class="math">0 > -50</span>)</li>
+                    <li>Intiijaroota negaatiivii lama gidduutti, inni zeerootti dhiyaatu (inni fageenyaan xiqqaan) gatiin isaa <b>guddaadha</b>. (Fkn: <span class="math">-2 > -8</span> sababni isaa -2 tu gara mirgaatti argama).</li>
+                </ol>
+                <p>Mallattoolee fayyadamnu: <b>&gt;</b> (caala/guddaadha), <b>&lt;</b> (xiqqaadha), <b>=</b> (walqixadha).</p>
+            </div>
+
+            <div class="example-box">
+                <h4>Fakkeenya Bal'aa:</h4>
+                <p>Lakkoofsota armaan gadii mallattoo &lt; ykn &gt; fayyadamuun madaali:</p>
+                <ul>
+                    <li><b>-3 fi 2:</b> -3 negaatiivii dha, 2 poozatiivii dha. Kanaafuu <span class="math">-3 < 2</span>.</li>
+                    <li><b>-10 fi -5:</b> Lamaanuu negaatiivii dha. -5 tu zeerootti dhiyaata (gara mirgaa jira). Kanaafuu <span class="math">-10 < -5</span>.</li>
+                    <li><b>0 fi -66:</b> Zeeroon negaatiivii hunda ni caala. Kanaafuu <span class="math">0 > -66</span>.</li>
+                </ul>
+            </div>
+
+            <h3>Tartiibessuu (Ordering)</h3>
+            <p>Tartiibessuun bakka lamatti qoodama:</p>
+            <ol>
+                <li><b>Xiqqaa irraa gara guddaatti (Ascending order):</b> Negaatiivii guddaa irraa eegallee, zeeroo keessa qaxxaamurree, gara poozatiivii guddaatti deemna.</li>
+                <li><b>Guddaa irraa gara xiqqaatti (Descending order):</b> Poozatiivii guddaa irraa eegallee, zeeroo keessa darbuun, gara negaatiivii fagaatutti deemna.</li>
+            </ol>
+
+            <div class="example-box">
+                <h4>Fakkeenya Tartiibessuu:</h4>
+                <p>Tuuta lakkoofsotaa kana xiqqaa irraa gara guddaatti tartiibessi: <span class="math">{5, -8, 0, -2, 10, -15}</span></p>
+                <p><b>Furmaata:</b>
+                Dura negaatiivii wal madaalchina: -15, -8, -2 (Inni baay'ee xiqqaan -15).<br>
+                Itti aansuun zeeroo: 0.<br>
+                Dhumarratti poozatiivii: 5, 10.<br>
+                Deebii: <b>-15, -8, -2, 0, 5, 10</b>. <br>
+                Bifa mallattootiin: <span class="math">-15 < -8 < -2 < 0 < 5 < 10</span>.
+                </p>
+            </div>
+
+            <div class="warning-box">
+                <h4>Dogoggora Baramaa</h4>
+                <p>Barattoonni lakkoofsa <span class="math">-100</span> fi <span class="math">-5</span> yommuu madaalan, waan 100 > 5 ta'eef, <span class="math">-100 > -5</span> jedhanii yaadu. Kun sirrii miti! Lakkoofsota negaatiivii keessatti akkuma gatiin lakkoofsaa guddachaa deemuun (mallattoo malee yoo ilaalame), gatiin isaa dhugaan xiqqaachaa deema. Kanaaf <span class="math">-100 < -5</span>.</p>
+            </div>
+        </section>
+
+        <!-- Section 2.4 -->
+        <section id="k2-4">
+            <h2>2.4 Ida'uufi Hir'isuu Intiijarootaa</h2>
+            <p>Intiijaroota ida'uufi hir'isuun bu'uura herregaati. Sarara lakkoofsaatti fayyadamnee ykn seerota addaa qo'achuun hojjechuu dandeenya.</p>
+
+            <h3>Sarara Lakkoofsaatti Fayyadamuun</h3>
+            <ul>
+                <li>Lakkoofsa <b>poozatiivii (+)</b> yoo ida'anu, gara <b>mirgaatti</b> tarkaanfanna.</li>
+                <li>Lakkoofsa <b>negaatiivii (-)</b> yoo ida'anu, gara <b>bitaatti</b> tarkaanfanna.</li>
+            </ul>
+
+            <div class="example-box">
+                <h4>Fakkeenya Sarara Lakkoofsaa:</h4>
+                <p><b>1. Shallagi: <span class="math">-4 + 5</span></b><br>
+                Zeeroo irraa ka'uun gara bitaatti tarkaanfii 4 deemi (-4 irra geessa). Sana booda achuma irraa gara mirgaatti (poozatiivii waan ta'eef) tarkaanfii 5 deemi. Eessa geessa? Lakkoofsa <b>1</b> irra geessa. Kanaaf <span class="math">-4 + 5 = 1</span>.</p>
+                <p><b>2. Shallagi: <span class="math">-6 - 3</span> kan jechuun <span class="math">-6 + (-3)</span> dha.</b><br>
+                -6 irraa jalqabi, itti aansiit gara bitaatti (negaatiivii waan ta'eef) tarkaanfii 3 deemi. Lakkoofsa <b>-9</b> irra geessa. Kanaaf <span class="math">-6 - 3 = -9</span>.</p>
+            </div>
+
+            <div class="rule-box">
+                <h4>Seerota Ida'uu (Addition Rules Without Number Line)</h4>
+                <ol>
+                    <li><b>Mallattoo Wal-fakkaatu yoo qabaatan (Like Signs):</b> Lakkoofsota sana walitti ida'iitii, mallattoo isaanii durii sana deebisiif.
+                        <ul>
+                            <li><span class="math">(+) + (+) = (+)</span> Fkn: <span class="math">12 + 15 = 27</span></li>
+                            <li><span class="math">(-) + (-) = (-)</span> Fkn: <span class="math">-4 + (-6) = -10</span> (Kasaaraa fi Kasaaraan walitti ida'amee kasaaraa guddaa ta'a).</li>
+                        </ul>
+                    </li>
+                    <li><b>Mallattoo Adda Addaa yoo qabaatan (Unlike Signs):</b> Lakkoofsa fageenyaan guddaa ta'e irraa isa xiqqaa hir'isi. Sanaan booda, mallattoo lakkoofsa guddaa sanaa firiif kenni.
+                        <ul>
+                            <li>Fkn: <span class="math">-42 + 33</span>. Adda addadha. 42 irraa 33 hir'isi (9). Mallattoon kan 42 waan ta'eef deebiin isaa negaatiivii ta'a. <b>Deebii: -9</b>.</li>
+                            <li>Fkn: <span class="math">21 + (-15)</span>. 21 irraa 15 hir'isi (6). Mallattoon kan 21 waan ta'eef poozatiivii dha. <b>Deebii: 6</b>.</li>
+                        </ul>
+                    </li>
+                </ol>
+            </div>
+
+            <h3>Amaloota Ida'uun Intiijaroota Irratti Qabu</h3>
+            <p>Intiijaroota irratti ida'uun amaloota gaggaarii armaan gadii qaba:</p>
+            <ul>
+                <li><b>1. Amala Cufiinsaa (Closure Property):</b> Ida'amni intiijaroota lamaa yeroo hunda intiijarii dha. (Fkn: -3 + 5 = 2, intiijariidha).</li>
+                <li><b>2. Amala Jijjiirraa Iddoo (Commutative Property):</b> Bakka isaanii yoo jijjiirre firiin hin jijjiiramu. <br> <span class="math">a + b = b + a</span> <br> (Fkn: <span class="math">-5 + 8 = 8 + (-5) = 3</span>).</li>
+                <li><b>3. Amala Jijjiirraa Hammattuu (Associative Property):</b> Sadiifi isaa ol yoo ida'anu, akkaataa itti hammattuun qoodnu firii hin jijjiiru. <br> <span class="math">(a + b) + c = a + (b + c)</span></li>
+                <li><b>4. Amala Eegduu Ida'uu (Additive Identity):</b> Zeeroon (0) yoo intiijarii kamitti iyyuu ida'ame firiin hin jijjiiramu. <br> <span class="math">a + 0 = 0 + a = a</span> <br> (Fkn: <span class="math">-37 + 0 = -37</span>). Kanaaf 0'n "miseensa oftaasisaa ida'uuti" jedhama.</li>
+                <li><b>5. Amala Masaanuu (Additive Inverse):</b> Ida'amni intiijarii tokkoofi masaanuu isaa yeroo hunda Zeeroo dha. <br> <span class="math">a + (-a) = 0</span> <br> (Fkn: <span class="math">15 + (-15) = 0</span>).</li>
+            </ul>
+
+            <h3>Hir'isuu Intiijarootaa (Subtraction)</h3>
+            <p>Hir'isuun amala jijjiirraa iddoo fi hammattuu hin qabu. Haata'u malee, hir'isuun salphaadhumatti <b>"masaanuu isaa ida'uu"</b> jechuudha.</p>
+            <div class="rule-box">
+                <h4>Seera Hir'isuu:</h4>
+                <p class="math-block">a - b = a + (-b)</p>
+                <p class="math-block">a - (-b) = a + b</p>
+                <p>Lakkofsa lammaffaa mallattoo isaa jijjiiriitii itti ida'i.</p>
+            </div>
+            
+            <div class="example-box">
+                <h4>Fakkeenya Hir'isuu:</h4>
+                <ul>
+                    <li><span class="math">15 - 41</span> = <span class="math">15 + (-41) = -26</span></li>
+                    <li><span class="math">-18 - (-32)</span> (Mallattoon walitti dhufe ni jijjiirama) = <span class="math">-18 + 32 = 14</span></li>
+                    <li><span class="math">-377 - (-495)</span> = <span class="math">-377 + 495 = 118</span></li>
+                </ul>
+            </div>
+            
+            <div class="warning-box">
+                <h4>Dogoggora Baramaa</h4>
+                <p>Gaaffii <span class="math">-5 - 3</span> irratti barattoonni tokko tokko "Lamaanuu walirraa haa hir'isnu" jedhanii deebii <span class="math">-2</span> kennu. Garuu yaadadhu: <span class="math">-5 - 3</span> jechuun <span class="math">-5 + (-3)</span> dha. Lamaanuu negaatiivii waan ta'aniif walitti ida'amanii <span class="math">-8</span> kennu!</p>
+            </div>
+        </section>
+
+        <!-- Section 2.5 -->
+        <section id="k2-5">
+            <h2>2.5 Baay'isuufi Hiruu Intiijarootaa</h2>
+            <p>Baay'isuun (Multiplication) ida'uu irra deddeebi'ameedha (Fkn: <span class="math">3 &times; 4 = 4 + 4 + 4 = 12</span>). Garuu lakkoofsota negaatiivii waliin akkamitti hojjetama? As irratti seera mallattoo beekuun dirqama.</p>
+
+            <div class="rule-box">
+                <h4>Seera Mallattoo Baay'isuufi Hiruu</h4>
+                <table style="width:100%; margin-top:10px;">
+                    <tr>
+                        <th>Haala Mallattoo</th>
+                        <th>Seera Baay'isuu</th>
+                        <th>Seera Hiruu</th>
+                        <th>Fakkeenya</th>
+                    </tr>
+                    <tr>
+                        <td><b>Walfakkaatu (Like)</b><br>(+, +) ykn (-, -)</td>
+                        <td><span class="math">(+) &times; (+) = (+)</span><br><span class="math">(-) &times; (-) = (+)</span></td>
+                        <td><span class="math">(+) &divide; (+) = (+)</span><br><span class="math">(-) &divide; (-) = (+)</span></td>
+                        <td><span class="math">-5 &times; -3 = 15</span><br><span class="math">-18 &divide; -3 = 6</span></td>
+                    </tr>
+                    <tr>
+                        <td><b>Adda Addaa (Unlike)</b><br>(+, -) ykn (-, +)</td>
+                        <td><span class="math">(+) &times; (-) = (-)</span><br><span class="math">(-) &times; (+) = (-)</span></td>
+                        <td><span class="math">(+) &divide; (-) = (-)</span><br><span class="math">(-) &divide; (+) = (-)</span></td>
+                        <td><span class="math">4 &times; -7 = -28</span><br><span class="math">15 &divide; -5 = -3</span></td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="tip-box">
+                <h4>Tooftaa Yaadannoo (Memory Trick):</h4>
+                <p>"Hiriyaa diina kootii ( <span class="math">+ &times; -</span> ) diina kooti ( <span class="math">-</span> )." <br>
+                "Diina diina kootii ( <span class="math">- &times; -</span> ) hiriyaa kooti ( <span class="math">+</span> )."</p>
+                <p><i>Akkasumas, intiijaroota negaatiivii si'a <b>mangoo</b> (1, 3, 5...) yoo baay'isne, firiin isaa <b>negaatiivii</b> ta'a. Yoo si'a <b>guutuu</b> (2, 4, 6...) baay'isne firiin isaa <b>poozatiivii</b> ta'a.</i></p>
+                <p>Fkn: <span class="math">-1 &times; -1 &times; -1 = -1</span> (Si'a 3, mangoo). <br>
+                <span class="math">-1 &times; -1 &times; -1 &times; -1 = 1</span> (Si'a 4, guutuu).</p>
+            </div>
+
+            <div class="example-box">
+                <h4>Fakkeenya Baay'isuu:</h4>
+                <ol>
+                    <li><span class="math">-5 &times; -3 &times; -2 = ?</span><br>
+                    Dura lama baay'isna: <span class="math">-5 &times; -3 = 15</span> (Poozatiivii).<br>
+                    Itti aansuun: <span class="math">15 &times; -2 = -30</span>.</li>
+                    <li><span class="math">-6 &times; -7 &times; -2 &times; -1 = ?</span><br>
+                    <span class="math">(-6 &times; -7) &times; (-2 &times; -1) = (42) &times; (2) = 84</span>.</li>
+                </ol>
+            </div>
+
+            <h3>Amaloota Baay'isuun Qabu</h3>
+            <ul>
+                <li><b>1. Amala Al-alagoomsuu (Closure):</b> <span class="math">a &times; b &in; &Zopf;</span>. (Baay'ataan yeroo hunda intiijariidha).</li>
+                <li><b>2. Amala Jijjiirraa Iddoo (Commutative):</b> <span class="math">a &times; b = b &times; a</span>. (Fkn: <span class="math">-8 &times; 9 = 9 &times; -8 = -72</span>).</li>
+                <li><b>3. Amala Jijjiirraa Hammattuu (Associative):</b> <span class="math">(a &times; b) &times; c = a &times; (b &times; c)</span>.</li>
+                <li><b>4. Amala Tokkoo (Multiplicative Identity):</b> Lakkoofsa kamiyyuu 1'n yoo baay'isnu gatiin isaa hin jijjiiramu. <span class="math">a &times; 1 = a</span>. Kanaaf 1'n "miseensa oftaasisaa baay'isuuti".</li>
+                <li><b>5. Amala Raabsamaa (Distributive Property):</b> Baay'isuun ida'uu irratti ni raabsama. <br>
+                <span class="math">a &times; (b + c) = (a &times; b) + (a &times; c)</span><br>
+                (Fkn: <span class="math">-8 &times; (9 + 10) = (-8 &times; 9) + (-8 &times; 10) = -72 + (-80) = -152</span>).</li>
+            </ul>
+
+            <div class="rule-box">
+                <h4>Baay'isuu Gabaabaa (Zeeroowwan dhumarratti yoo qabaatan):</h4>
+                <p>Lakkoofsota dhumni isaanii zeeroo qaban baay'isuuf:<br>
+                1. Zeeroowwan dhumaa hundumaa dhoksiitii lakkoofsota hafan qofa walitti baay'isi.<br>
+                2. Sanaan booda zeeroowwan dhoksite sana hunda deebisiitii firiitti maxxansi.<br>
+                Fkn: <span class="math">2,000 &times; 423</span> &rarr; <span class="math">2 &times; 423 = 846</span> &rarr; Zeeroo 3 maxxansi &rarr; <b>846,000</b>.
+                </p>
+            </div>
+
+            <h3>Hiruu Intiijarootaa (Division)</h3>
+            <p>Hiruun galagaltoo baay'isuuti. Fakkeenyaaf <span class="math">12 &divide; 3 = 4</span> sababni isaas <span class="math">4 &times; 3 = 12</span> waan ta'eef.</p>
+            <p>Seerri mallattoo akkuma baay'isuu ta'ee, hubannoon guddaan tokko jira:</p>
+            
+            <div class="warning-box">
+                <h4>Hubadhu Jabaa (Crucial Rule in Division):</h4>
+                <ul>
+                    <li><span class="math">0 &divide; a = 0</span> (Zeeroo lakkoofsa kamiyyuun yoo hirre firiin 0 dha, yoo <span class="math">a &ne; 0</span> ta'e). Fakkeenyaaf <span class="math">0 &divide; 5 = 0</span>.</li>
+                    <li><span class="math">a &divide; 0 = Hiika hin qabu (Undefined)</span>! Lakkoofsa kamiyyuu zeeroof hiruu hin dandeenyu. Seerri Herregaa kana ni dhoorga.</li>
+                    <li>Hiruun amala jijjiirraa iddoos ta'ee hammattuu hin qabu. (<span class="math">10 &divide; 5 &ne; 5 &divide; 10</span>).</li>
+                </ul>
+            </div>
+            
+            <div class="example-box">
+                <h4>Fakkeenya Hiruu:</h4>
+                <ul>
+                    <li><span class="math">36 &divide; 4 = 9</span> (Lamaanuu poozatiivii).</li>
+                    <li><span class="math">-30 &divide; 6 = -5</span> (Adda adda waan ta'aniif negaatiivii).</li>
+                    <li><span class="math">-144 &divide; -9 = 16</span> (Walfakkaataa waan ta'aniif poozatiivii).</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Section 2.6 -->
+        <section id="k2-6">
+            <h2>2.6 Intiijaroota Guutuufi Mangoo (Even and Odd Integers)</h2>
+            <p>Intiijaroonni bakka gurguddaa lamatti qoodamuu danda'u: Guutuu fi Mangoo.</p>
+
+            <div class="def-box">
+                <h4>Hiikoo: Intiijarii Guutuu (Even Integer)</h4>
+                <p>Lakkoofsi intiijarii tokko yeroo <b>2'f hiramu haftee malee yoo hirame (hafeen 0 yoo ta'e)</b>, intiijarii guutuu jedhama.</p>
+                <p>Amala: Dijiitiin (qubeelaan) dhumaa (manni tokkee isaa) yeroo hunda <b>0, 2, 4, 6, ykn 8</b> ta'uu qaba.</p>
+                <div class="math-block">..., -6, -4, -2, 0, 2, 4, 6, 8, 10, ...</div>
+                <p><i>Hubadhu: Zeeroon (0) lakkoofsa guutuudha, sababni isaa 0 &divide; 2 = 0 haftee 0 waan kennuuf.</i></p>
+            </div>
+
+            <div class="def-box">
+                <h4>Hiikoo: Intiijarii Mangoo (Odd Integer)</h4>
+                <p>Lakkoofsi intiijarii tokko yeroo <b>2'f hiramu haftee qabaatu (hafeen 1 ykn -1 yoo ta'e)</b>, intiijarii mangoo jedhama.</p>
+                <p>Amala: Dijiitiin dhumaa (manni tokkee isaa) yeroo hunda <b>1, 3, 5, 7, ykn 9</b> ta'uu qaba.</p>
+                <div class="math-block">..., -7, -5, -3, -1, 1, 3, 5, 7, 9, ...</div>
+            </div>
+
+            <div class="example-box">
+                <h4>Fakkeenya Hojiirra Oolmaa:</h4>
+                <p>Osoo hiruuf hin yaalin, adda baasi:</p>
+                <ul>
+                    <li><b>-12,649,504:</b> Manni tokkee isaa <b>4</b> dha. Kanaafuu <b>Guutuudha</b>.</li>
+                    <li><b>84,097:</b> Manni tokkee isaa <b>7</b> dha. Kanaafuu <b>Mangoodha</b>.</li>
+                    <li><b>-653:</b> Manni tokkee isaa <b>3</b> dha. Kanaafuu <b>Mangoodha</b>.</li>
+                </ul>
+            </div>
+
+            <div class="rule-box">
+                <h4>Amaloota Guutuufi Mangoo Ida'uu fi Baay'isuu:</h4>
+                <table style="width:100%">
+                    <tr><th>Ida'uu (Addition)</th><th>Baay'isuu (Multiplication)</th></tr>
+                    <tr><td>Guutuu + Guutuu = Guutuu</td><td>Guutuu &times; Guutuu = Guutuu</td></tr>
+                    <tr><td>Mangoo + Mangoo = Guutuu</td><td>Mangoo &times; Mangoo = Mangoo</td></tr>
+                    <tr><td>Guutuu + Mangoo = Mangoo</td><td>Guutuu &times; Mangoo = Guutuu</td></tr>
+                </table>
+                <p><i>Fakkeenya: Mangoo (3) + Mangoo (5) = Guutuu (8).</i></p>
+                <p><i>Fakkeenya: Mangoo (3) &times; Mangoo (5) = Mangoo (15).</i></p>
+                <p>Yoo intiijaroota hedduma baay'isnu, yoo xinnaate lakkoofsi <b>guutuun tokko</b> keessa jiraate, firiin isaa yeroo hunda <b>guutuu</b> ta'a!</p>
+            </div>
+        </section>
+
+        <!-- Chapter Summary -->
+        <section id="cuunfaa">
+            <h2>Cuunfaa Boqonnaa 2</h2>
+            <div class="box tip-box">
+                <ol>
+                    <li><b>Tuutni Intiijarootaa (<span class="math">&Zopf;</span>):</b> Lakkoofsota poozatiivii, negaatiivii fi zeeroo walitti qabatee of keessatti qabata. <span class="math">&Zopf; = {..., -2, -1, 0, 1, 2, ...}</span>.</li>
+                    <li>Sarara lakkoofsaa irratti, intiijaroonni negaatiivii karaa bitaa zeeroo, intiijaroonni poozatiivii immoo karaa mirgaa zeeroo taa'u. Gatiin lakkoofsaa gara mirgaatti dabalaa, gara bitaatti xiqqaachaa deema.</li>
+                    <li>Intiijariin zeeroo (0) poozatiiviis, negaatiiviis miti. Inni handhuura sarara lakkoofsaati.</li>
+                    <li>Intiijaroonni lama "masaanuu" walii kan jedhaman yoo fageenya walqixa zeeroo irraa qabaatanii kallattii faallaa irra jiraatanidha. Ida'amni isaanii yeroo hunda zeeroo dha. <span class="math">x + (-x) = 0</span>.</li>
+                    <li>Ida'amni intiijaroota negaatiivii lamaa negaatiivii dha.</li>
+                    <li>Ida'amni intiijarii poozatiivii fi negaatiivii akkaataa fageenya isaaniitti murtaa'a (isa guddaa irraa isa xiqqaa hir'isnee mallattoo isa guddaa fudhanna).</li>
+                    <li>Baay'isuufi Hiruun yoo mallattoon walfakkaate poozatiivii (+), yoo adda adda ta'e negaatiivii (-) kenna.</li>
+                    <li>Intiijariin yoo 2'f haftee malee hirame <b>Guutuu</b>, yoo haftee qabaate <b>Mangoo</b> jedhama.</li>
+                    <li>Zeeroof hiruun herrega keessatti hiika hin qabu.</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Question Bank -->
+        <section id="qormaata">
+            <h2>Qormaata Baay'ee Jajjaboo (Bankii Gaaffilee)</h2>
+            <p>Dandeettii kee madaaluuf gaaffilee armaan gadii hojjedhu. Deebiin fi ibsi gadi fageenyaan dhuma irratti kennameera.</p>
+
+            <h3 id="filannoo">A. Gaaffilee Filannoo (Multiple Choice)</h3>
+            <ol>
+                <li>Lakkoofsota armaan gadii keessaa inni guddaan isa kami?
+                    <br> A) -15 &nbsp; B) -8 &nbsp; C) -3 &nbsp; D) -100
+                </li>
+                <li>Gatiin <span class="math">-8 &times; -7 &times; -1</span> meeqa?
+                    <br> A) 56 &nbsp; B) -56 &nbsp; C) -15 &nbsp; D) 15
+                </li>
+                <li>Lakkoofsota armaan gadii keessaa lakkoofsa mangoo kan ta'e kami?
+                    <br> A) -3,456 &nbsp; B) 0 &nbsp; C) -12,649,507 &nbsp; D) 84,098
+                </li>
+                <li>Himamoota armaan gadii keessaa kamtu soba?
+                    <br> A) 0 > -5 &nbsp; B) -10 < -5 &nbsp; C) Intiijaroonni poozatiiviin hundi intiijaroota negaatiivii ni caalu &nbsp; D) Ida'amni intiijaroota negaatiivii lamaa poozatiivii dha.
+                </li>
+                <li>Gatiin <span class="math">-360 &divide; (-12)</span> meeqa?
+                    <br> A) -30 &nbsp; B) 30 &nbsp; C) -3 &nbsp; D) 3
+                </li>
+                <li>Yoo x fi y intiijaroota ta'an, himni <span class="math">x &times; y = y &times; x</span> amala kam agarsiisa?
+                    <br> A) Amala Cufiinsaa &nbsp; B) Amala Jijjiirraa Iddoo &nbsp; C) Amala Jijjiirraa Hammattuu &nbsp; D) Amala Raabsamaa
+                </li>
+            </ol>
+
+            <h3 id="dhugaa-soba">B. Gaaffilee Dhugaa ykn Soba (True/False)</h3>
+            <ol start="7">
+                <li>Intiijariin zeeroo poozatiiviis negaatiiviis miti.</li>
+                <li>Lakkoofsa kamiyyuu zeeroof yoo hirre firiin isaa zeeroo dha.</li>
+                <li>Intiijarii mangoo fi intiijarii mangoo yoo walitti ida'anu firiin isaa yeroo hunda mangoo dha.</li>
+                <li>Masaanuun lakkoofsa <span class="math">-45</span>, <span class="math">45</span> dha.</li>
+                <li>Sarara lakkoofsaa irratti lakkoofsi -15 lakkoofsa -12 irraa gara mirgaatti argama.</li>
+            </ol>
+
+            <h3 id="iddoo-duwwaa">C. Iddoo Duwwaa Guutuu (Fill in the Blanks)</h3>
+            <ol start="12">
+                <li>Ida'amni intiijarii tokkoofi masaanuu isaa yeroo hunda ________ dha.</li>
+                <li>Lakkoofsi intiijarii kamiyyuu <span class="math">a</span> yoo fudhatame, <span class="math">a + 0 = a</span>. Kanaaf 0'n __________ ida'uuti jedhama.</li>
+                <li>Gatiin <span class="math">(-8 &times; 9) + (-8 &times; 10)</span>, amala raabsamaatti fayyadamuun yoo shallagamu ________ ta'a.</li>
+                <li>Dursaan (Predecessor) lakkoofsa <span class="math">-100</span>, ________ dha.</li>
+                <li>Intiijarii negaatiivii xiqqaan qubeelaa (digit) sadi qabu ________ dha.</li>
+            </ol>
+
+            <h3 id="wal-fannisuu">D. Wal-fannisuu (Matching)</h3>
+            <table style="width:100%">
+                <tr><th>Rooga 'A'</th><th>Rooga 'B'</th></tr>
+                <tr><td>17. <span class="math">-5 + (-12)</span></td><td>A. <span class="math">-20</span></td></tr>
+                <tr><td>18. <span class="math">0 &divide; (-5)</span></td><td>B. <span class="math">-17</span></td></tr>
+                <tr><td>19. <span class="math">-100 &divide; 5</span></td><td>C. <span class="math">0</span></td></tr>
+                <tr><td>20. <span class="math">15 - (-5)</span></td><td>D. <span class="math">20</span></td></tr>
+                <tr><td>21. <span class="math">-5 &times; 4</span></td><td>E. Hiika hin qabu</td></tr>
+            </table>
+
+            <h3 id="gabaabaa">E. Deebii Gabaabaa (Short Answer)</h3>
+            <ol start="22">
+                <li>Tuuta lakkoofsota armaan gadii guddaa irraa gara xiqqaatti tartiibessi: <span class="math">{-20, 181, -387, 124, 0, -218}</span></li>
+                <li><span class="math">3 &times; (-4) &times; (-5) &times; 2</span> shallagi.</li>
+                <li>Yoo x = -4, y = 5, fi z = -2 ta'e, gatii <span class="math">(x &times; y) - z</span> barbaadi.</li>
+            </ol>
+
+            <h3 id="hojiirra-oolmaa">F. Hojiirra Oolmaa (Application Problems)</h3>
+            <ol start="25">
+                <li>Dooniin tokko diriira galaanaa irraa gadi meetira 89 fagaatee jira. Dooniin kun dabalataan meetira 70 gara gadii yoo seene, fageenyi isaa waliigalaa meeqa ta'a? Intiijariin ibsi.</li>
+                <li>Boontuun waldaa irraa qarshii 7,960 liqeeffatte. Ji'a muraasa booda qarshii 3,456 yoo deebiste, qarshiin liqii ishee irra hafe meeqa? (Bifa intiijarii poozatiivii fi negaatiiviin ibsi).</li>
+                <li>Ho'inni magaalaa Adaamaa 26°C yoo ta'u, qabbanni magaalaa Dabra Biraan immoo -5°C dha. Garaagarummaan ho'ina magaalota kana lamaanii meeqa?</li>
+            </ol>
+
+            <h3 id="challenge">G. Gaaffilee Jajjaboo (Challenge Questions)</h3>
+            <ol start="28">
+                <li>Ida'amni intiijaroota poozatiivii walitti aanan sadii 108 dha. Intiijaroota kanneen barbaadi. (Gargaarsa: lakkoofsota kana <span class="math">x, x+1, x+2</span> jedhi).</li>
+                <li>Lakkoofsa eegumsaa (password) koo akkasin yaadadha: Inni lakkoofsa negaatiivii mangoo ti, -10 fi -2 gidduutti argama, akkasumas 3'f haftee malee hiramuu danda'a. Lakkoofsi eegumsaa koo meeqa?</li>
+            </ol>
+        </section>
+
+        <!-- Answer Key -->
+        <section id="deebii">
+            <h2>Deebii fi Ibsa Guutuu (Answer Key & Explanations)</h2>
+
+            <details>
+                <summary>Deebii A. Filannoo (1-6)</summary>
+                <div class="answer-content">
+                    <p><b>1. C) -3</b><br>
+                    <i>Ibsa:</i> Lakkoofsota negaatiivii keessaa inni fageenyaan zeerootti dhiyaatu isa guddaadha. -3 tu hunda irra zeerootti dhiyaata.</p>
+                    <p><b>2. B) -56</b><br>
+                    <i>Ibsa:</i> -8 &times; -7 = 56 (poozatiivii). Sanaan booda 56 &times; -1 = -56. (Si'a mangoo/3 negaatiivii waan baay'isneef deebiin negaatiivii ta'a).</p>
+                    <p><b>3. C) -12,649,507</b><br>
+                    <i>Ibsa:</i> Intiijariin mangoo kan manni tokkee isaa 1, 3, 5, 7, ykn 9 ta'edha. Lakkoofsi kun 7'n xumurama.</p>
+                    <p><b>4. D) Ida'amni intiijaroota negaatiivii lamaa poozatiivii dha.</b><br>
+                    <i>Ibsa:</i> Ida'amni intiijaroota negaatiivii lamaa yeroo hunda <b>negaatiivii</b> dha (Fkn: -2 + -3 = -5). Kanaaf filannoon D soba.</p>
+                    <p><b>5. B) 30</b><br>
+                    <i>Ibsa:</i> Negaatiivii negaatiiviidhaan yoo hirru firiin poozatiivii ta'a. 360 &divide; 12 = 30.</p>
+                    <p><b>6. B) Amala Jijjiirraa Iddoo</b><br>
+                    <i>Ibsa:</i> Bakki yoo jijjiirame (x fi y) firiin hin jijjiiramu, kun amala jijjiirraa iddoo (commutative) ti.</p>
+                </div>
+            </details>
+
+            <details>
+                <summary>Deebii B. Dhugaa ykn Soba (7-11)</summary>
+                <div class="answer-content">
+                    <p><b>7. Dhugaa.</b> Zeeroon giddu-galeessa malee poozatiiviis negaatiiviis miti.</p>
+                    <p><b>8. Soba.</b> Zeeroof hiruun "Hiika hin qabu" (Undefined) malee zeeroo miti. (Garuu zeeroo lakkoofsa birootin yoo hirre zeeroo ta'a).</p>
+                    <p><b>9. Soba.</b> Mangoo + Mangoo = Guutuu ta'a. (Fkn: 3 + 5 = 8).</p>
+                    <p><b>10. Dhugaa.</b> Masaanuun lakkoofsa negaatiivii, lakkoofsa poozatiivii isaa ti.</p>
+                    <p><b>11. Soba.</b> Sarara lakkoofsaa irratti -15 lakkoofsa -12 irraa gara <b>bitaatti</b> argama, sababni isaa -15 xiqqaadha.</p>
+                </div>
+            </details>
+
+            <details>
+                <summary>Deebii C. Iddoo Duwwaa (12-16)</summary>
+                <div class="answer-content">
+                    <p><b>12. Zeeroo (0).</b> <span class="math">a + (-a) = 0</span>.</p>
+                    <p><b>13. Miseensa oftaasisaa (Additive Identity).</b></p>
+                    <p><b>14. -152.</b> <i>Ibsa:</i> Amala raabsamaatiin: <span class="math">-8 &times; (9 + 10) = -8 &times; 19 = -152</span>.</p>
+                    <p><b>15. -101.</b> <i>Ibsa:</i> Dursaa jechuun 1 irraa hir'isuudha. <span class="math">-100 - 1 = -101</span>.</p>
+                    <p><b>16. -999.</b> <i>Ibsa:</i> Negaatiivii keessatti fageenyi zeeroo irraa guddachaa yommuu deemu lakkoofsi xiqqaachaa deema. Lakkoofsi qubeelaa sadii inni xumaaraa 999 dha, negaatiivii isaa -999 tu hunda irra xiqqaa dha.</p>
+                </div>
+            </details>
+
+            <details>
+                <summary>Deebii D. Wal-fannisuu (17-21)</summary>
+                <div class="answer-content">
+                    <p><b>17 &rarr; B (-17).</b> Lamaanuu negaatiivii waan ta'aniif walitti idaannee -17 arganna.</p>
+                    <p><b>18 &rarr; C (0).</b> Zeeroo lakkoofsa kamiyyuun yoo hirre 0 ta'a.</p>
+                    <p><b>19 &rarr; A (-20).</b> Negaatiivii poozatiiviidhaan hirree -20 arganna.</p>
+                    <p><b>20 &rarr; D (20).</b> Hir'isuun masaanuu ida'uudha: <span class="math">15 + (+5) = 20</span>.</p>
+                    <p><b>21 &rarr; A (-20).</b> -5 &times; 4 = -20.</p>
+                </div>
+            </details>
+
+            <details>
+                <summary>Deebii E. Deebii Gabaabaa (22-24)</summary>
+                <div class="answer-content">
+                    <p><b>22. Guddaa irraa gara xiqqaatti:</b> <br>
+                    181, 124, 0, -20, -218, -387.<br>
+                    <i>Ibsa:</i> Poozatiivii guddaa irraa eegallee gara negaatiivii xinnaatti deemna.</p>
+                    
+                    <p><b>23. Shallaggii:</b> <br>
+                    <span class="math">3 &times; (-4) = -12</span><br>
+                    <span class="math">-12 &times; (-5) = 60</span> (Poozatiivii)<br>
+                    <span class="math">60 &times; 2 = 120</span>.<br>
+                    Deebiin <b>120</b>.</p>
+
+                    <p><b>24. Gatii barbaaduu:</b> <br>
+                    <span class="math">(x &times; y) - z = (-4 &times; 5) - (-2)</span><br>
+                    <span class="math">-20 - (-2) = -20 + 2 = -18</span>.<br>
+                    Deebiin <b>-18</b>.</p>
+                </div>
+            </details>
+
+            <details>
+                <summary>Deebii F. Hojiirra Oolmaa (25-27)</summary>
+                <div class="answer-content">
+                    <p><b>25. Doonii:</b><br>
+                    Gadi fageenya duraa = -89m (Galaana gadi waan ta'eef negaatiivii).<br>
+                    Dabalataan gadi seene = -70m.<br>
+                    Waliigala = <span class="math">-89 + (-70) = -159</span>m.<br>
+                    Deebii: Dooniin meetira 159 diriira galaanaa gadi fagaateera (-159m).</p>
+                    
+                    <p><b>26. Boontuu:</b><br>
+                    Liqii jalqabaa = -7,960 (Liqii waan ta'eef kasaaraa/negaatiivii dha).<br>
+                    Kan deebiste = +3,456 (Galii galchite).<br>
+                    Kan hafe = <span class="math">-7,960 + 3,456 = -4,504</span>.<br>
+                    Deebii: Liqiin qarshii 4,504 tu isheerra hafe.</p>
+
+                    <p><b>27. Ho'ina:</b><br>
+                    Garaagarummaa (Difference) argachuuf, isa guddaa irraa isa xiqqaa hir'isna.<br>
+                    <span class="math">26 - (-5) = 26 + 5 = 31</span>°C.<br>
+                    Deebii: Garaagarummaan isaanii 31°C dha.</p>
+                </div>
+            </details>
+
+            <details>
+                <summary>Deebii G. Gaaffilee Jajjaboo (28-29)</summary>
+                <div class="answer-content">
+                    <p><b>28. Intiijaroota walitti aanan sadii:</b><br>
+                    Lakkoofsa tokkoffaa <span class="math">x</span> haa jennu.<br>
+                    Inni lammaffaan <span class="math">x + 1</span>, inni sadaffaan <span class="math">x + 2</span> ta'a.<br>
+                    Ida'amni isaanii = <span class="math">x + (x + 1) + (x + 2) = 108</span>.<br>
+                    <span class="math">3x + 3 = 108</span><br>
+                    <span class="math">3x = 105</span><br>
+                    <span class="math">x = 35</span>.<br>
+                    Kanaafuu lakkoofsonni sun: <b>35, 36, 37</b> dha. (Mirkaneessi: 35+36+37=108).</p>
+
+                    <p><b>29. Lakkoofsa Eegumsaa:</b><br>
+                    - Ulaagaa 1ffaa: Negaatiivii mangoo ti.<br>
+                    - Ulaagaa 2ffaa: -10 fi -2 gidduutti argama. Lakkoofsonni mangoo as gidduu jiran: -9, -7, -5, -3 dha.<br>
+                    - Ulaagaa 3ffaa: 3'f haftee malee hirama. Kana jechuun baay'ataa 3 ti. Lakkoofsota sana keessaa kan 3'f hiramu -9 fi -3 dha.<br>
+                    Egaa ulaagaaleen kunneen eegamanii, deebiin <b>-9</b> ykn <b>-3</b> ta'uu danda'a. (Lamaanuu sirriidha haala gaaffichaan).</p>
+                </div>
+            </details>
+        </section>
+
+    </main>
+</div>
+
+</body>
+</html>
